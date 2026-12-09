@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>나에게 맞는 스마트폰 찾기</title>
+    <!-- 1. 초기화 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: '맑은 고딕', 'Malgun Gothic', Gothic, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        li {
+            list-style: none;
+        }
+    </style>
+    <!-- 기본 클래스 -->
+    <style>
+        .pull-left {
+            float: left;
+        }
+
+        .pull-right {
+            float: right;
+        }
+    </style>
+    <!-- 2. 페이지 구성 -->
+    <style>
+        body {
+            width: 960px;
+            margin: 0 auto;
+            background: #e6e6e6;
+        }
+
+        #page-wrapper {
+            background: white;
+            margin: 40px 0;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 6px rgba(100, 100, 100, 0.3);
+        }
+    </style>
+    <!-- 3. 헤더 -->
+    <style>
+        #main-header {
+            padding: 40px 50px;
+        }
+
+        .master-title {
+            font-size: 30px;
+            color: #181818;
+        }
+
+        .master-description {
+            font-size: 15px;
+            font-weight: 500;
+            color: #383838;
+        }
+    </style>
+    <!-- 4. 내비게이션 및 풀다운 메뉴 -->
+    <style>
+        #main-navigation {
+            border-top: 1px solid #c8c8c8;
+            border-bottom: 1px solid #c8c8c8;
+            margin-bottom: 20px;
+            height: 40px;
+        }
+
+        .outer-menu-item {
+            float: left;
+            position: relative;
+        }
+
+        .outer-menu-item:hover {
+            background: black;
+            color: white;
+        }
+
+        .menu-title {
+            display: block;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            padding: 5px 20px;
+        }
+
+        .inner-menu {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 6px rgba(5, 5, 5, 0.9);
+            z-index: 1000;
+            text-align: center;
+            color: black;
+        }
+
+        .inner-menu-item>a {
+            display: block;
+            padding: 5px 10px;
+            color: black;
+        }
+
+        .inner-menu-item>a:hover {
+            background: black;
+            color: white;
+        }
+    </style>
+    <!-- 5. 검색 양식 -->
+    <style>
+        .search-bar {
+            height: 26px;
+            padding: 7px;
+        }
+
+        .input-search {
+            display: block;
+            float: left;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 15px 0 0 15px;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+            width: 160px;
+            height: 24px;
+            padding: 0 0 0 10px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .input-search:focus {
+            border-color: rgba(82, 168, 236, 0.8);
+            outline: 0;
+        }
+
+        .input-search-submit {
+            display: block;
+            float: left;
+            width: 50px;
+            height: 26px;
+            border-radius: 0 15px 15px 0;
+            border: 1px solid #ccc;
+            margin-left: -1px;
+        }
+    </style>
+    <!-- 6. 본문 -->
+    <style>
+        #content {
+            overflow: hidden;
+        }
+
+        #main-section {
+            float: left;
+            width: 710px;
+        }
+
+        #main-aside {
+            float: right;
+            width: 200px;
+        }
+
+        /* 성능 선택 영역 */
+        .filter-bar {
+            padding: 10px;
+            background: #f4f4f4;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .filter-bar select {
+            padding: 4px 8px;
+            margin-left: 6px;
+        }
+
+        .result-info {
+            font-size: 13px;
+            color: #555;
+            margin-top: 6px;
+        }
+
+        article {
+            padding: 0 10px 20px 10px;
+            border-bottom: 1px solid #c8c8c8;
+        }
+
+        .article-header {
+            padding: 20px 0 10px;
+        }
+
+        .article-title {
+            font-size: 22px;
+            font-weight: 500;
+            padding-bottom: 6px;
+        }
+
+        .article-data {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .article-body {
+            font-size: 14px;
+        }
+
+        .article-body .icon {
+            font-size: 40px;
+            float: left;
+            margin-right: 14px;
+        }
+
+        .article-body p {
+            margin-bottom: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            background: #333;
+            color: #fff;
+        }
+
+        .wish-btn {
+            margin-top: 6px;
+            padding: 5px 14px;
+            border: 1px solid #333;
+            background: #fff;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .wish-btn.active {
+            background: #e0245e;
+            border-color: #e0245e;
+            color: #fff;
+        }
+
+        #no-result {
+            padding: 40px 0;
+            text-align: center;
+            color: #888;
+            display: none;
+        }
+
+        .aside-list {
+            padding: 10px 0 30px 0;
+        }
+
+        .aside-list>h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .aside-list li a {
+            margin-left: 8px;
+            font-size: 13px;
+            color: #6c6c6c;
+        }
+
+        #wish-count {
+            color: #e0245e;
+            font-weight: bold;
+        }
+
+        .wish-item {
+            font-size: 13px;
+            color: #444;
+            margin: 3px 0 3px 8px;
+        }
+
+        .wish-item .remove {
+            margin-left: 4px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        #main-footer {
+            padding: 10px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-4.0.0.js"></script>
+    <script>
+        /* ===== 데이터 (예시 데이터: 가격은 대략적인 예시입니다) ===== */
+        var phones = [
+            { id: 1, icon: '📱', name: '갤럭시 S25 Ultra', brand: '삼성', perf: '고성능', price: 170, desc: '대화면과 강력한 카메라가 필요한 사람에게' },
+            { id: 2, icon: '📱', name: '아이폰 16 Pro', brand: '애플', perf: '고성능', price: 155, desc: '영상 촬영과 안정적인 업데이트가 중요한 사람에게' },
+            { id: 3, icon: '📱', name: '픽셀 9 Pro', brand: '구글', perf: '고성능', price: 135, desc: 'AI 기능과 사진 보정을 좋아하는 사람에게' },
+            { id: 4, icon: '📱', name: '갤럭시 S24 FE', brand: '삼성', perf: '중간', price: 90, desc: '플래그십 느낌을 더 저렴하게 쓰고 싶은 사람에게' },
+            { id: 5, icon: '📱', name: '아이폰 16e', brand: '애플', perf: '중간', price: 99, desc: '아이폰을 합리적인 가격에 쓰고 싶은 사람에게' },
+            { id: 6, icon: '📱', name: '갤럭시 Z 플립6', brand: '삼성', perf: '중간', price: 140, desc: '접이식 디자인과 휴대성을 원하는 사람에게' },
+            { id: 7, icon: '📱', name: '갤럭시 A35', brand: '삼성', perf: '가성비', price: 45, desc: '통화·메신저·동영상 위주로 쓰는 사람에게' },
+            { id: 8, icon: '📱', name: '샤오미 Redmi Note 13', brand: '샤오미', perf: '가성비', price: 30, desc: '낮은 가격에 큰 화면이 필요한 사람에게' },
+            { id: 9, icon: '📱', name: '낫싱 폰 (2a)', brand: '낫싱', perf: '가성비', price: 40, desc: '개성 있는 디자인을 원하는 사람에게' }
+        ];
+
+        /* ===== 화면 상태 ===== */
+        var wished = {};      // 찜한 폰 id 저장: { 1: true, 4: true }
+        var keyword = '';     // 현재 검색어
+        var perfFilter = '';  // 현재 선택한 성능 ('' = 전체)
+
+        /* 현재 상태(검색어 + 성능 + 찜 여부)에 맞춰 목록과 숫자를 다시 그리는 함수 */
+        function render() {
+            var $list = $('#phone-list').empty();
+            var shown = 0;
+
+            $.each(phones, function (i, p) {
+                var okName = p.name.replace(/\s/g, '').toLowerCase().indexOf(keyword.replace(/\s/g, '').toLowerCase()) !== -1;
+                var okPerf = (perfFilter === '' || p.perf === perfFilter);
+                if (!okName || !okPerf) { return; }   // 조건에 안 맞으면 건너뜀
+
+                var isWish = !!wished[p.id];
+                var $art = $('<article>').attr('data-id', p.id);
+                var $head = $('<div class="article-header">')
+                    .append($('<h1 class="article-title">').text(p.name))
+                    .append($('<p class="article-data">').text(p.brand + ' · 약 ' + p.price + '만 원'));
+                var $body = $('<div class="article-body">')
+                    .append($('<div class="icon">').text(p.icon))
+                    .append($('<p>').append($('<span class="badge">').text(p.perf)))
+                    .append($('<p>').text(p.desc))
+                    .append($('<button type="button" class="wish-btn">')
+                        .toggleClass('active', isWish)
+                        .text(isWish ? '♥ 찜 취소' : '♡ 찜하기'));
+                $list.append($art.append($head).append($body));
+                shown++;
+            });
+
+            $('#no-result').toggle(shown === 0);
+            $('#result-count').text(shown);
+
+            /* 사이드바: 찜 개수와 찜 목록 */
+            var $wl = $('#wish-list').empty();
+            var count = 0;
+            $.each(phones, function (i, p) {
+                if (wished[p.id]) {
+                    count++;
+                    $wl.append($('<li class="wish-item">').attr('data-id', p.id)
+                        .append($('<span>').text(p.name))
+                        .append($('<span class="remove" title="찜 해제">').text('✕')));
+                }
+            });
+            $('#wish-count').text(count);
+            if (count === 0) { $wl.append($('<li class="wish-item">').text('아직 찜한 폰이 없어요')); }
+        }
+
+        $(document).ready(function () {
+
+            /* ---------- 기존 기능: 드롭다운 메뉴 (hover) ----------
+               선택자: .outer-menu-item (상단 메뉴 li)
+               화면 변화: 마우스를 올리면 그 안의 .inner-menu(하위 메뉴)가 보이고, 벗어나면 숨겨진다. */
+            $('.outer-menu-item').hover(function () {
+                $(this).find('.inner-menu').show();
+            }, function () {
+                $(this).find('.inner-menu').hide();
+            });
+
+            /* ---------- 기능 1: 기종 검색 (input 이벤트) ----------
+               선택자: #search-input  → <input type="text" id="search-input"> (상단 검색창)
+               언제: 글자를 입력·삭제할 때마다 (버튼을 누르지 않아도 즉시)
+               화면 변화: 검색어가 이름에 들어간 스마트폰만 남고,
+                          "검색 결과 N개" 숫자가 바뀐다. 결과가 없으면 안내 문구가 나온다.
+                          검색어를 지우면 전체 목록이 다시 나타난다. 찜 상태는 유지된다. */
+            $('#search-input').on('input', function () {
+                keyword = $(this).val().trim();   // 입력값을 읽고 앞뒤 공백 제거 (jQuery 4에서는 $.trim()이 삭제되어 기본 trim() 사용)
+                render();
+            });
+
+            /* 검색 버튼(submit)을 눌러도 페이지가 새로고침되지 않도록 막음
+               선택자: #search-form → <form id="search-form"> */
+            $('#search-form').on('submit', function (e) {
+                e.preventDefault();
+            });
+
+            /* ---------- 기능 2: 성능 선택 (change 이벤트) ----------
+               선택자: #perf-select  → <select id="perf-select"> (전체/고성능/중간/가성비)
+               언제: 드롭다운에서 다른 항목을 골랐을 때
+               화면 변화: 선택한 성능 등급의 스마트폰만 보인다. '전체'를 고르면 모두 보인다.
+                          검색어가 있으면 검색어 + 성능 두 조건을 동시에 만족하는 것만 보인다. */
+            $('#perf-select').on('change', function () {
+                perfFilter = $(this).val();
+                render();
+            });
+
+            /* ---------- 기능 3: 찜 버튼 (click 이벤트) ----------
+               선택자: #phone-list .wish-btn → 목록 안의 각 <button class="wish-btn">
+               ※ 목록은 render()가 매번 새로 그리므로, 부모(#phone-list)에 이벤트를 걸고
+                 '.wish-btn'을 두 번째 인자로 넘기는 이벤트 위임 방식을 사용한다.
+               화면 변화: 누르면 찜 ON/OFF가 토글된다.
+                          버튼 글자(♡ 찜하기 ↔ ♥ 찜 취소)와 색, 사이드바의 찜 개수·찜 목록이 바뀐다.
+                          같은 버튼을 두 번 누르면 원래대로 돌아온다(개수가 중복으로 늘지 않음). */
+            $('#phone-list').on('click', '.wish-btn', function () {
+                var id = $(this).closest('article').data('id');   // 눌린 버튼이 속한 카드의 id
+                if (wished[id]) { delete wished[id]; } else { wished[id] = true; }
+                render();
+            }); 
+
+            /* 사이드바 찜 목록의 ✕ 를 눌러 찜 해제 (click, 위임)
+               선택자: #wish-list .remove */
+            $('#wish-list').on('click', '.remove', function () {
+                delete wished[$(this).closest('li').data('id')];
+                render();
+            });
+
+            /* 상단 메뉴 '성능별' 항목 클릭 → 성능 선택 상자를 바꾸고 change를 발생시킴
+               선택자: .inner-menu a[data-perf] */
+            $('.inner-menu').on('click', 'a[data-perf]', function (e) {
+                e.preventDefault();
+                $('#perf-select').val($(this).data('perf')).trigger('change');
+                $(this).closest('.inner-menu').hide();
+            });
+
+            render();   // 처음 화면 그리기
+        });
+    </script>
+</head>
+
+<body>
+    <div id="page-wrapper">
+        <!-- 헤더 -->
+        <header id="main-header">
+            <hgroup>
+                <h1 class="master-title">나에게 맞는 스마트폰 찾기</h1>
+                <h2 class="master-description">기종을 검색하고, 성능별로 비교하고, 마음에 드는 폰을 찜해 보세요</h2>
+            </hgroup>
+        </header>
+
+        <!-- 내비게이션 (드롭다운 유지) -->
+        <nav id="main-navigation">
+            <div class="pull-left">
+                <ul class="outer-menu">
+                    <li class="outer-menu-item">
+                        <span class="menu-title">성능별</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#" data-perf="">전체</a></li>
+                            <li class="inner-menu-item"><a href="#" data-perf="고성능">고성능</a></li>
+                            <li class="inner-menu-item"><a href="#" data-perf="중간">중간</a></li>
+                            <li class="inner-menu-item"><a href="#" data-perf="가성비">가성비</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title">브랜드</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#">삼성</a></li>
+                            <li class="inner-menu-item"><a href="#">애플</a></li>
+                            <li class="inner-menu-item"><a href="#">구글</a></li>
+                        </ul>
+                    </li>
+                    <li class="outer-menu-item">
+                        <span class="menu-title">도움말</span>
+                        <ul class="inner-menu">
+                            <li class="inner-menu-item"><a href="#">사용 방법</a></li>
+                            <li class="inner-menu-item"><a href="#">고르는 팁</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="pull-right">
+                <div class="search-bar">
+                    <form id="search-form">
+                        <input type="text" id="search-input" class="input-search" placeholder="기종 이름 검색">
+                        <input type="submit" class="input-search-submit" value="검색">
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 본문 -->
+        <div id="content">
+            <section id="main-section">
+                <div class="filter-bar">
+                    <label for="perf-select">성능 선택</label>
+                    <select id="perf-select">
+                        <option value="">전체</option>
+                        <option value="고성능">고성능</option>
+                        <option value="중간">중간</option>
+                        <option value="가성비">가성비</option>
+                    </select>
+                    <p class="result-info">검색 결과 <strong id="result-count">0</strong>개</p>
+                </div>
+                <div id="phone-list"></div>
+                <p id="no-result">조건에 맞는 스마트폰이 없어요. 검색어나 성능 선택을 바꿔 보세요.</p>
+            </section>
+
+            <aside id="main-aside">
+                <div class="aside-list">
+                    <h3>내 찜 <span id="wish-count">0</span>개</h3>
+                    <ul id="wish-list"></ul>
+                </div>
+                <div class="aside-list">
+                    <h3>이용 안내</h3>
+                    <ul>
+                        <li><a href="#">가격은 예시 값입니다</a></li>
+                        <li><a href="#">실제 구매 전 확인하세요</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <footer id="main-footer">스마트폰 추천 페이지 · jQuery 개인 과제</footer>
+    </div>
+</body>
+
+</html>
